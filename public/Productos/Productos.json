@@ -1,0 +1,26 @@
+[
+  {
+    "id": 201,
+    "nombre": "Cámara de Seguridad Bullet Exterior 1080p",
+    "precio": 38500,
+    "stock": 45,
+    "imagen": "./Imagenes/camara1080.jpg",
+    "oferta": false,
+    "detalles": "Marca Hikvision resolución 1080p"
+  },
+  {
+    "id": 202,
+    "nombre": "DVR Híbrido 8 Canales 1080p Lite",
+    "precio": 115000,
+    "stock": 12,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2gHzPVbNARE0W3UGy0_ye0VZcQbrTAxS37Nm7CIU4-g&s=10"
+  },
+  {
+    "id": 230,
+    "nombre": "Par de Transceptores Pasivos Video Balun HD",
+    "precio": 5400,
+    "stock": 150,
+    "imagen": "https://ejemplo.com/imagenes/video-balun-hd.jpg"
+  }
+
+]

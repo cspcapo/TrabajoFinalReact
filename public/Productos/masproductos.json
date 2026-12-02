@@ -1,0 +1,14 @@
+  {
+    "id": 4,
+    "nombre": "Bobina de Cable UTP Categoría 5e 100% Cobre (305m)",
+    "precio": 96000,
+    "stock": 20,
+    "imagen": "https://ejemplo.com/imagenes/cable-utp-cat5e.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Fuente de Alimentación Regulada 12V 5A",
+    "precio": 16500,
+    "stock": 60,
+    "imagen": "https://ejemplo.com/imagenes/fuente-12v-5a.jpg"
+  }
