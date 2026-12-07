@@ -17,9 +17,8 @@ function Header() {
         <Link to="/nosotros" className={styles.enlace}>
           Nosotros
         </Link>
-
-        <Link to="/nuevo" className={styles.enlace}>
-          Nuevo Producto
+        <Link to="/gestion" className={styles.enlace}>
+          Gestión
         </Link>
 
         <Link to="/carrito" className={styles.carrito}>

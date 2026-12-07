@@ -1,8 +1,7 @@
 import styles from "./ItemListContainer.module.css";
 import ItemList from "../ItemList/ItemList";
 import { useState, useEffect } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../firestore/config";
+import { readProductos } from "../../services/productosService";
 
 function ItemListContainer({ titulo = "Nuestros Productos", filtro = null }) {
     const [productos, setProductos] = useState([]);
@@ -10,15 +9,8 @@ function ItemListContainer({ titulo = "Nuestros Productos", filtro = null }) {
     const [cargando, setCargando] = useState(true);
 
     useEffect(() => {
-        const productosDB = collection(db, "productos");
-        getDocs(productosDB)
-            .then((respuesta) => {
-                const data = respuesta.docs.map((doc) => ({
-                    ...doc.data(),
-                    id: doc.id,
-                }));
-                setProductos(data);
-            })
+        readProductos()
+            .then(setProductos)
             .catch((error) => {
                 setError(error.message);
             })
