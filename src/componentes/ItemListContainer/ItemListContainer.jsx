@@ -35,7 +35,7 @@ function ItemListContainer() {
 
     return (
         <div className={styles.container}>            
-            <ItemList productos={productos} mensaje={"Black Friday"} />
+            <ItemList productos={productos} mensaje={"Nuestros Productos"} />
         </div>
         
     );
