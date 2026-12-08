@@ -4,7 +4,8 @@ import {
     getDoc,
     getDocs,
     setDoc,
-    updateDoc   // 👈 NUEVO
+    updateDoc,
+    deleteDoc
 } from "firebase/firestore";
 import { db } from "../firestore/config";
 
@@ -40,7 +41,7 @@ export const crearProducto = async (producto) => {
     return { ...datosProducto, id: idLimpio };
 };
 
-// UPDATE  👈 NUEVO
+// UPDATE
 export const actualizarProducto = async (id, datos) => {
     if (!id?.trim()) {
         throw new Error("El ID es obligatorio para actualizar.");
@@ -59,4 +60,20 @@ export const actualizarProducto = async (id, datos) => {
     await updateDoc(docRef, datos);
 
     return { ...datos, id: id.trim() };
+};
+// DELETE
+export const eliminarProducto = async (id) => {
+    if (!id?.trim()) {
+        throw new Error("El ID es obligatorio para eliminar.");
+    }
+
+    const docRef = doc(db, "productos", id.trim());
+    const documento = await getDoc(docRef);
+
+    if (!documento.exists()) {
+        throw new Error("El producto no existe.");
+    }
+
+    await deleteDoc(docRef);
+    return id.trim();
 };

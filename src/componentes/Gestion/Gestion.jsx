@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { readProductos, crearProducto, actualizarProducto } from "../../services/productosService";
+import {
+    readProductos,
+    crearProducto,
+    actualizarProducto,
+    eliminarProducto,
+} from "../../services/productosService";
 import ListadoProductos from "../ListadoProductos/ListadoProductos";
 import FormularioProducto from "../FormularioProducto/FormularioProducto";
 import styles from "./Gestion.module.css";
@@ -15,12 +20,14 @@ const estadoInicialForm = {
 };
 
 function Gestion() {
+    // ─── ESTADOS ────────────────────────────────────────────
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
-    const [productoEditando, setProductoEditando] = useState(null); // 👈 NUEVO
+    const [productoEditando, setProductoEditando] = useState(null);
 
+    // ─── CARGA INICIAL (READ) ───────────────────────────────
     useEffect(() => {
         const cargarProductos = async () => {
             try {
@@ -35,7 +42,7 @@ function Gestion() {
         cargarProductos();
     }, []);
 
-    // Manejar cambios del formulario
+    // ─── MANEJO DE CAMBIOS DEL FORM ─────────────────────────
     const manejarCambio = (evento) => {
         const { name, value, type, checked } = evento.target;
         setDatosForm((prev) => ({
@@ -44,7 +51,7 @@ function Gestion() {
         }));
     };
 
-    // 👇 Cargar producto seleccionado en el formulario para editar
+    // ─── INICIAR EDICIÓN (UPDATE) ───────────────────────────
     const iniciarEdicion = (producto) => {
         setProductoEditando(producto);
         setDatosForm({
@@ -56,17 +63,16 @@ function Gestion() {
             detalles: producto.detalles ?? "",
             oferta: producto.oferta ?? false,
         });
-        // scroll opcional al formulario
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // 👇 Cancelar la edición y volver al modo "crear"
+    // ─── CANCELAR EDICIÓN ───────────────────────────────────
     const cancelarEdicion = () => {
         setProductoEditando(null);
         setDatosForm(estadoInicialForm);
     };
 
-    // Envío del formulario (crear o actualizar según el modo)
+    // ─── ENVÍO DEL FORM (CREATE / UPDATE) ───────────────────
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
 
@@ -123,16 +129,43 @@ function Gestion() {
                 alert("Producto creado correctamente.");
             }
 
-            cancelarEdicion(); // limpia el form y sale del modo edición
+            cancelarEdicion();
         } catch (error) {
             console.error(error);
             alert(`No se pudo ${productoEditando ? "actualizar" : "crear"} el producto.`);
         }
     };
 
+    // ─── ELIMINAR PRODUCTO (DELETE) ─────────────────────────
+    const manejarEliminar = async (producto) => {
+        const confirmar = window.confirm(
+            `¿Seguro que querés eliminar "${producto.nombre}"?`
+        );
+        if (!confirmar) return;
+
+        try {
+            await eliminarProducto(producto.id);
+
+            // Refrescamos la lista sin el producto eliminado
+            setProductos((prev) => prev.filter((p) => p.id !== producto.id));
+
+            // Si justo estaba editando ese producto, salimos del modo edición
+            if (productoEditando?.id === producto.id) {
+                cancelarEdicion();
+            }
+
+            alert("Producto eliminado correctamente.");
+        } catch (error) {
+            console.error(error);
+            alert(`No se pudo eliminar: ${error.message}`);
+        }
+    };
+
+    // ─── RENDERS CONDICIONALES ──────────────────────────────
     if (cargando) return <p>Cargando productos...</p>;
     if (error) return <p>Error: {error}</p>;
 
+    // ─── RETURN PRINCIPAL ───────────────────────────────────
     return (
         <div className={styles.container}>
             <h2>Gestión de productos</h2>
@@ -141,13 +174,14 @@ function Gestion() {
                 datosForm={datosForm}
                 manejarCambio={manejarCambio}
                 manejarEnvio={manejarEnvio}
-                modoEdicion={Boolean(productoEditando)}   // 👈 NUEVO
-                onCancelar={cancelarEdicion}              // 👈 NUEVO
+                modoEdicion={Boolean(productoEditando)}
+                onCancelar={cancelarEdicion}
             />
 
             <ListadoProductos
                 productos={productos}
-                onEditar={iniciarEdicion}                 // 👈 NUEVO
+                onEditar={iniciarEdicion}
+                onEliminar={manejarEliminar}
             />
         </div>
     );

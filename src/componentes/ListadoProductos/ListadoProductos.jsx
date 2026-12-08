@@ -1,6 +1,6 @@
 import styles from "./ListadoProductos.module.css";
 
-function ListadoProductos({ productos, onEditar }) {
+function ListadoProductos({ productos, onEditar, onEliminar }) {
     if (productos.length === 0) {
         return <p>No hay productos cargados.</p>;
     }
@@ -15,13 +15,22 @@ function ListadoProductos({ productos, onEditar }) {
                     <span>Stock: {producto.stock}</span>
                     <span>Oferta: {producto.oferta ? "Sí" : "No"}</span>
 
-                    {/* 👇 Botón para editar */}
-                    <button
-                        className={styles.botonEditar}
-                        onClick={() => onEditar(producto)}
-                    >
-                        Editar
-                    </button>
+                    <div className={styles.acciones}>
+                        <button
+                            className={styles.botonEditar}
+                            onClick={() => onEditar(producto)}
+                        >
+                            Editar
+                        </button>
+
+                        {/*  botón de eliminar */}
+                        <button
+                            className={styles.botonEliminar}
+                            onClick={() => onEliminar(producto)}
+                        >
+                            Eliminar
+                        </button>
+                    </div>
                 </li>
             ))}
         </ul>
