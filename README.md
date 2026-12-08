@@ -135,33 +135,32 @@ En el header, al lado de tu email, hacé click en **"Cerrar sesión"**.
 ---
 
 ## 🗂️ Estructura del proyecto
-
 src/
 ├── componentes/
-│   ├── Carrito/              → carrito de compras
-│   ├── Context/              → AuthContext y CarritoContext (Context API)
-│   ├── EquipoContainer/      → página "Nosotros"
-│   ├── FormularioProducto/   → formulario reutilizable (crear/editar)
-│   ├── Gestion/              → panel CRUD
-│   ├── Header/               → header con navegación y login/logout
-│   ├── Footer/               → pie de página
-│   ├── Item/                 → tarjeta individual de producto
-│   ├── Itemdetalle/          → detalle de un producto
-│   ├── ItemList/             → grid de tarjetas
-│   ├── ItemListContainer/    → carga de productos + filtros
-│   ├── Layout/               → layout con header, outlet y footer
-│   ├── ListadoProductos/     → tabla de productos (admin)
-│   ├── Login/                → formulario de login
-│   ├── Registro/             → formulario de registro
-│   └── RutaProtegida/        → wrapper de rutas privadas
+│ ├── Carrito/ → carrito de compras
+│ ├── Context/ → AuthContext y CarritoContext (Context API)
+│ ├── EquipoContainer/ → página "Nosotros"
+│ ├── FormularioProducto/ → formulario reutilizable (crear/editar)
+│ ├── Gestion/ → panel CRUD
+│ ├── Header/ → header con navegación y login/logout
+│ ├── Footer/ → pie de página
+│ ├── Item/ → tarjeta individual de producto
+│ ├── Itemdetalle/ → detalle de un producto
+│ ├── ItemList/ → grid de tarjetas
+│ ├── ItemListContainer/ → carga de productos + filtros
+│ ├── Layout/ → layout con header, outlet y footer
+│ ├── ListadoProductos/ → tabla de productos (admin)
+│ ├── Login/ → formulario de login
+│ ├── Registro/ → formulario de registro
+│ └── RutaProtegida/ → wrapper de rutas privadas
 ├── firestore/
-│   └── config.js             → inicialización de Firebase
+│ └── config.js → inicialización de Firebase
 ├── services/
-│   ├── equipoService.js      → lectura del equipo
-│   └── productosService.js   → CRUD de productos
-├── App.jsx                   → rutas principales
-├── main.jsx                  → entry point
-└── index.css                 → estilos globales
+│ ├── equipoService.js → lectura del equipo
+│ └── productosService.js → CRUD de productos
+├── App.jsx → rutas principales
+├── main.jsx → entry point
+└── index.css → estilos globales
 
 ---
 
