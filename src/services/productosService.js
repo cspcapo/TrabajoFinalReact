@@ -3,23 +3,23 @@ import {
     doc,
     getDoc,
     getDocs,
-    setDoc
+    setDoc,
+    updateDoc   // 👈 NUEVO
 } from "firebase/firestore";
 import { db } from "../firestore/config";
 
 const productosRef = collection(db, "productos");
 
-//READ
+// READ
 export const readProductos = async () => {
     const resp = await getDocs(productosRef);
-
     return resp.docs.map((documento) => ({
         ...documento.data(),
         id: documento.id
     }));
-
 };
-//CREATE
+
+// CREATE
 export const crearProducto = async (producto) => {
     const { id, ...datosProducto } = producto;
 
@@ -38,4 +38,25 @@ export const crearProducto = async (producto) => {
     await setDoc(docRef, datosProducto);
 
     return { ...datosProducto, id: idLimpio };
+};
+
+// UPDATE  👈 NUEVO
+export const actualizarProducto = async (id, datos) => {
+    if (!id?.trim()) {
+        throw new Error("El ID es obligatorio para actualizar.");
+    }
+
+    const docRef = doc(db, "productos", id.trim());
+
+    // Opcional: verificar que exista antes de actualizar
+    const documento = await getDoc(docRef);
+    if (!documento.exists()) {
+        throw new Error("El producto no existe.");
+    }
+
+    // updateDoc solo actualiza los campos enviados,
+    // pero nosotros mandamos todo el objeto por comodidad
+    await updateDoc(docRef, datos);
+
+    return { ...datos, id: id.trim() };
 };

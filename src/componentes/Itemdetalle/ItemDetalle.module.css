@@ -1,0 +1,14 @@
+/* ItemDetalle.module.css */
+.card {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  text-align: center;
+}
+.imagen {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}

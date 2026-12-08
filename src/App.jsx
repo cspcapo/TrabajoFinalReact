@@ -4,12 +4,12 @@ import Layout from "./componentes/Layout/Layout";
 import Gestion from "./componentes/Gestion/Gestion";
 import ItemListContainer from "./componentes/ItemListContainer/ItemListContainer";
 import EquipoContainer from "./componentes/EquipoContainer/EquipoContainer";
+import Itemdetalle from "./componentes/Itemdetalle/Itemdetalle";   // 👈 importás
 
 function App() {
     return (
         <Routes>
             <Route element={<Layout />}>
-                {}
                 <Route path="/" element={<Navigate to="/inicio" replace />} />
 
                 <Route
@@ -25,6 +25,13 @@ function App() {
                     path="/productos"
                     element={<ItemListContainer titulo="Todos los Productos" />}
                 />
+
+                {/* 👇 NUEVA RUTA: /producto/:id */}
+                <Route
+                    path="/producto/:id"
+                    element={<Itemdetalle />}
+                />
+
                 <Route path="/nosotros" element={<EquipoContainer />} />
                 <Route path="/gestion" element={<Gestion />} />
                 <Route path="*" element={<h1>Página No encontrada</h1>} />

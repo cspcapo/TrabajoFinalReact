@@ -1,15 +1,13 @@
-.lista {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.5rem;
+.botonEditar {
+    padding: 6px 12px;
+    background-color: #39805c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
-.item {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+.botonEditar:hover {
+    background-color: #2c6349;
 }
