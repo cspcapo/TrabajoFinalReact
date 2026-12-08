@@ -66,3 +66,17 @@
 		gap: 4px 18px;
 	}
 }
+.carrito {
+    position: relative;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #c62828;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 4px;
+}
