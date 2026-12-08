@@ -1,71 +1,53 @@
 .header {
-	background-color: #ffffff;
-	border-bottom: 1px solid #dfe8e2;
-	color: #233b31;
-	padding-top: 64px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dfe8e2;
+    color: #233b31;
+    padding: 1.5rem 1rem 0.5rem;   /* 👈 espacio arriba y costados */
 }
 
 .header h1 {
-	margin: 0 0 16px;
-	color: #14251b;
-	text-align: center;
+    margin: 0 0 1rem;
+    color: #14251b;
+    text-align: center;
+    font-size: 2.25rem;            /* 👈 más grande (antes por defecto) */
+    letter-spacing: -0.5px;
 }
 
 .header nav {
-	box-sizing: border-box;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 28px;
-	min-height: 68px;
-	max-width: 1126px;
-	margin: 0 auto;
-	padding: 10px 24px;
-}
-
-.header ul {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 8px 32px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;               /* 👈 por si achicás la ventana */
+    gap: 2rem;                     /* 👈 más separación entre links */
+    max-width: 1126px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem 1rem;
 }
 
 .header a {
-	display: block;
-	padding: 8px 0;
-	border-bottom: 2px solid transparent;
-	color: #294b3c;
-	font-size: 15px;
-	font-weight: 600;
-	text-decoration: none;
-	transition: color 160ms ease, border-color 160ms ease;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    color: #294b3c;
+    font-size: 1.1rem;             /* 👈 más grande (antes 15px) */
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease, border-color 160ms ease;
 }
 
 .header a:hover,
 .header a:focus-visible {
-	border-bottom-color: #39805c;
-	color: #1d6942;
+    border-bottom-color: #39805c;
+    color: #1d6942;
 }
 
 .header a:focus-visible {
-	outline: 2px solid #39805c;
-	outline-offset: 4px;
+    outline: 2px solid #39805c;
+    outline-offset: 4px;
 }
 
-@media (max-width: 520px) {
-	.header nav {
-		gap: 18px;
-		padding: 8px 14px;
-	}
-
-	.header ul {
-		gap: 4px 18px;
-	}
-}
+/* ─── Carrito + badge ─── */
 .carrito {
     position: relative;
 }
@@ -74,9 +56,24 @@
     display: inline-block;
     background-color: #c62828;
     color: white;
-    font-size: 12px;
+    font-size: 0.8rem;             /* 👈 un poco más grande */
     font-weight: bold;
     border-radius: 10px;
-    padding: 1px 6px;
-    margin-left: 4px;
+    padding: 2px 8px;
+    margin-left: 6px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.75rem;
+    }
+
+    .header nav {
+        gap: 1rem;
+    }
+
+    .header a {
+        font-size: 1rem;
+    }
 }

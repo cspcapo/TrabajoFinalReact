@@ -1,28 +1,25 @@
 .card {
     display: flex;
     flex-direction: column;
-    border: 2px solid grey;
-    padding-bottom: 20px;
-    width: 15rem;
-    margin: auto;
-    margin-bottom: 20px;
+    justify-content: space-between;   /* empuja el botón al fondo */
+    height: 100%;                      /* ocupa todo el alto que le da el grid */
     background-color: rgb(175, 229, 245);
-    color: white;
+    color: #14251b;
+    border: 2px solid grey;
+    border-radius: 8px;
     padding: 1rem;
-    justify-content: center;
-    align-items: center;
+    box-sizing: border-box;
+    text-align: center;
 }
 
-.contador {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 10px 0;
-}
-
-.favorito {
-    font-size: 24px;
-    cursor: pointer;
+.imagen {
+    width: 100%;
+    height: 200px;          /* alto fijo para uniformidad */
+    object-fit: contain;
+    display: block;
+    background-color: white;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
 }
 
 .cardTitle {
@@ -30,13 +27,64 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-
+    min-height: 3rem;       /* reserva espacio aunque el nombre sea corto */
 }
 
-.imagen {
-  width: 100%;
-  height: 260px;
-  object-fit: contain;
-  display: block;
-  background-color: white;
+.cardTitle h3 {
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.tituloLink {
+    text-decoration: none;
+    color: inherit;
+}
+
+.tituloLink:hover h3 {
+    color: #1d6942;
+    text-decoration: underline;
+}
+
+.favorito {
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.contador {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.contador button {
+    padding: 4px 10px;
+    border: 1px solid #39805c;
+    background: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.card > p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+}
+
+/* Botón "Agregar al carrito" */
+.card > button:last-child {
+    margin-top: auto;       /* lo empuja al fondo de la card */
+    padding: 8px 16px;
+    background-color: #39805c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.card > button:last-child:hover:not(:disabled) {
+    background-color: #2c6349;
 }
