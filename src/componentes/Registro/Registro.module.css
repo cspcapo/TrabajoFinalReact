@@ -1,0 +1,82 @@
+/* Mismos estilos que Login, más el campo extra */
+.container {
+    max-width: 24rem;
+    margin: 3rem auto;
+    padding: 2rem;
+    border: 1px solid #dfe8e2;
+    border-radius: 12px;
+    background: white;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #14251b;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.formulario div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.formulario label {
+    font-weight: 600;
+    color: #294b3c;
+    font-size: 0.95rem;
+}
+
+.formulario input {
+    padding: 0.6rem;
+    border: 1px solid #cfe0d6;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.formulario input:focus {
+    outline: 2px solid #39805c;
+    outline-offset: 1px;
+}
+
+.formulario button {
+    padding: 0.75rem;
+    background-color: #39805c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.formulario button:hover:not(:disabled) {
+    background-color: #2c6349;
+}
+
+.error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 0;
+}
+
+.pie {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #6b7d72;
+}
+
+.pie a {
+    color: #1d6942;
+    font-weight: 600;
+}

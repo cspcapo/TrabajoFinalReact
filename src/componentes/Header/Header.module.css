@@ -1,15 +1,15 @@
 .header {
     background-color: #ffffff;
-    border-bottom: 2px solid #dfe8e2;   /* un poco más marcado */
+    border-bottom: 2px solid #dfe8e2;
     color: #233b31;
-    padding: 2.5rem 1rem 1rem;          /* 👈 mucho más aire arriba */
+    padding: 2.5rem 1rem 1rem;
 }
 
 .header h1 {
     margin: 0 0 1.5rem;
     color: #14251b;
     text-align: center;
-    font-size: 3.5rem;                   /* 👈 GRANDE (antes 2.25rem) */
+    font-size: 3.5rem;
     letter-spacing: -1px;
     line-height: 1.1;
 }
@@ -20,7 +20,7 @@
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 2.5rem;                         /* 👈 más separación entre links */
+    gap: 2.5rem;
     max-width: 1200px;
     margin: 0 auto;
     padding: 1rem 1rem 1.5rem;
@@ -31,7 +31,7 @@
     padding: 8px 0;
     border-bottom: 3px solid transparent;
     color: #294b3c;
-    font-size: 1.3rem;                   /* 👈 GRANDE (antes 1.1rem) */
+    font-size: 1.3rem;
     font-weight: 600;
     text-decoration: none;
     transition: color 160ms ease, border-color 160ms ease;
@@ -57,11 +57,44 @@
     display: inline-block;
     background-color: #c62828;
     color: white;
-    font-size: 0.95rem;                  /* 👈 más grande */
+    font-size: 0.95rem;
     font-weight: bold;
     border-radius: 12px;
     padding: 2px 9px;
     margin-left: 6px;
+}
+
+/* ─── Usuario logueado (NUEVO) ─── */
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: #294b3c;
+    font-weight: 600;
+}
+
+.usuario span {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.usuario button {
+    padding: 6px 14px;
+    background-color: #c62828;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.usuario button:hover {
+    background-color: #9c1f1f;
 }
 
 /* ─── Responsive ─── */
@@ -81,6 +114,11 @@
     .header a {
         font-size: 1.15rem;
     }
+
+    .usuario span {
+        max-width: 140px;
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -94,5 +132,15 @@
 
     .header a {
         font-size: 1rem;
+    }
+
+    .usuario {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .usuario button {
+        font-size: 0.85rem;
+        padding: 5px 10px;
     }
 }

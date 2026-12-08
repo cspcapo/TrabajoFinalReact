@@ -3,11 +3,14 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App.jsx';
 import { CarritoProvider } from './componentes/Context/CarritoContext';
+import { AuthProvider } from './componentes/Context/AuthContext';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
-    <CarritoProvider>
-      <App />
-    </CarritoProvider>
+    <AuthProvider>
+      <CarritoProvider>
+        <App />
+      </CarritoProvider>
+    </AuthProvider>
   </BrowserRouter>
 );

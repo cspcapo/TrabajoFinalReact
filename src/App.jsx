@@ -1,17 +1,21 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-//import "./App.css";
 import Layout from "./componentes/Layout/Layout";
 import Gestion from "./componentes/Gestion/Gestion";
 import ItemListContainer from "./componentes/ItemListContainer/ItemListContainer";
 import EquipoContainer from "./componentes/EquipoContainer/EquipoContainer";
 import ItemDetalle from "./componentes/Itemdetalle/Itemdetalle";
-import Carrito from "./componentes/Carrito/Carrito";   // 👈 NUEVO
+import Carrito from "./componentes/Carrito/Carrito";
+import Login from "./componentes/Login/Login";
+import Registro from "./componentes/Registro/Registro";
+import RutaProtegida from "./componentes/RutaProtegida/RutaProtegida";  // 👈 NUEVO
 
 function App() {
     return (
         <Routes>
             <Route element={<Layout />}>
                 <Route path="/" element={<Navigate to="/inicio" replace />} />
+
+                {/* ─── Rutas públicas ─── */}
                 <Route
                     path="/inicio"
                     element={
@@ -26,9 +30,21 @@ function App() {
                     element={<ItemListContainer titulo="Todos los Productos" />}
                 />
                 <Route path="/producto/:id" element={<ItemDetalle />} />
-                <Route path="/carrito" element={<Carrito />} />   {/* 👈 NUEVO */}
+                <Route path="/carrito" element={<Carrito />} />
                 <Route path="/nosotros" element={<EquipoContainer />} />
-                <Route path="/gestion" element={<Gestion />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<Registro />} />
+
+                {/* ─── Rutas protegidas (solo logueado) ─── */}
+                <Route
+                    path="/gestion"
+                    element={
+                        <RutaProtegida>
+                            <Gestion />
+                        </RutaProtegida>
+                    }
+                />
+
                 <Route path="*" element={<h1>Página No encontrada</h1>} />
             </Route>
         </Routes>
