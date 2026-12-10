@@ -1,11 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
-import styles from "./Header.module.css";
 import { useCarrito } from "../Context/CarritoContext";
 import { useAuth } from "../Context/AuthContext";
 
 function Header() {
     const { totalUnidades } = useCarrito();
-    const { usuario, rol, logout } = useAuth();   // 👈 rol
+    const { usuario, rol, logout } = useAuth();
     const navigate = useNavigate();
 
     const manejarLogout = async () => {
@@ -14,37 +13,51 @@ function Header() {
     };
 
     return (
-        <header className={styles.header}>
-            <h1>Tienda Greennet</h1>
-            <nav className={styles.nav}>
-                <Link to="/inicio" className={styles.enlace}>Inicio</Link>
-                <Link to="/productos" className={styles.enlace}>Productos</Link>
-                <Link to="/nosotros" className={styles.enlace}>Nosotros</Link>
+        <header className="bg-white border-bottom shadow-sm">
+            <div className="container py-3">
+                <h1 className="text-center text-dark mb-3 fw-bold fs-1">
+                    Tienda GreenNet
+                </h1>
 
-                {/* 👇 Solo admin */}
-                {rol === "admin" && (
-                    <>
-                        <Link to="/gestion" className={styles.enlace}>Gestión</Link>
-                        <Link to="/cupones" className={styles.enlace}>Cupones</Link>
-                    </>
-                )}
+                <nav className="d-flex flex-wrap justify-content-center align-items-center gap-3">
+                    <Link to="/inicio" className="text-decoration-none text-dark fw-semibold fs-5">Inicio</Link>
+                    <Link to="/productos" className="text-decoration-none text-dark fw-semibold fs-5">Productos</Link>
+                    <Link to="/nosotros" className="text-decoration-none text-dark fw-semibold fs-5">Nosotros</Link>
 
-                <Link to="/carrito" className={styles.carrito}>
-                    🛒 Carrito {totalUnidades > 0 && <span className={styles.badge}>{totalUnidades}</span>}
-                </Link>
+                    {rol === "admin" && (
+                        <>
+                            <Link to="/gestion" className="text-decoration-none text-dark fw-semibold fs-5">Gestión</Link>
+                            <Link to="/cupones" className="text-decoration-none text-dark fw-semibold fs-5">Cupones</Link>
+                        </>
+                    )}
 
-                {usuario ? (
-                    <div className={styles.usuario}>
-                        <span title={usuario.email}>
-                            👤 {usuario.email}
-                            {rol === "admin" && " (admin)"}
-                        </span>
-                        <button onClick={manejarLogout}>Cerrar sesión</button>
-                    </div>
-                ) : (
-                    <Link to="/login" className={styles.enlace}>Login</Link>
-                )}
-            </nav>
+                    <Link to="/carrito" className="position-relative text-decoration-none text-dark fw-semibold fs-5">
+                        🛒 Carrito
+                        {totalUnidades > 0 && (
+                            <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {totalUnidades}
+                            </span>
+                        )}
+                    </Link>
+
+                    {usuario ? (
+                        <div className="d-flex align-items-center gap-2">
+                            <span className="text-dark small" title={usuario.email}>
+                                👤 {usuario.email}
+                                {rol === "admin" && " (admin)"}
+                            </span>
+                            <button
+                                onClick={manejarLogout}
+                                className="btn btn-sm btn-outline-danger"
+                            >
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    ) : (
+                        <Link to="/login" className="btn btn-sm btn-success">Login</Link>
+                    )}
+                </nav>
+            </div>
         </header>
     );
 }

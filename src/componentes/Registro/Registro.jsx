@@ -3,7 +3,6 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "../../firestore/config";
-import styles from "./Registro.module.css";
 
 function Registro() {
     const [email, setEmail] = useState("");
@@ -32,11 +31,9 @@ function Registro() {
         setCargando(true);
 
         try {
-            // 1. Creamos el usuario en Firebase Auth
             const credencial = await registro(email, password);
             const user = credencial.user;
 
-            // 2. Creamos su documento en la colección "usuarios" con rol "cliente"
             await setDoc(doc(db, "usuarios", user.uid), {
                 email: user.email,
                 rol: "cliente",
@@ -61,58 +58,76 @@ function Registro() {
     };
 
     return (
-        <div className={styles.container}>
-            <h2>Crear cuenta</h2>
+        <div className="container my-5" style={{ maxWidth: "400px" }}>
+            <div className="card shadow-sm">
+                <div className="card-body p-4">
+                    <h2 className="card-title text-center mb-4">Crear cuenta</h2>
 
-            <form onSubmit={manejarEnvio} className={styles.formulario}>
-                <div>
-                    <label htmlFor="email">Email:</label>
-                    <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        autoComplete="email"
-                    />
+                    <form onSubmit={manejarEnvio}>
+                        <div className="mb-3">
+                            <label htmlFor="email" className="form-label">Email:</label>
+                            <input
+                                id="email"
+                                type="email"
+                                className="form-control"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                autoComplete="email"
+                            />
+                        </div>
+
+                        <div className="mb-3">
+                            <label htmlFor="password" className="form-label">Contraseña:</label>
+                            <input
+                                id="password"
+                                type="password"
+                                className="form-control"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                autoComplete="new-password"
+                                minLength={6}
+                            />
+                        </div>
+
+                        <div className="mb-3">
+                            <label htmlFor="confirmar" className="form-label">Confirmar contraseña:</label>
+                            <input
+                                id="confirmar"
+                                type="password"
+                                className="form-control"
+                                value={confirmarPassword}
+                                onChange={(e) => setConfirmarPassword(e.target.value)}
+                                required
+                                autoComplete="new-password"
+                                minLength={6}
+                            />
+                        </div>
+
+                        {error && (
+                            <div className="alert alert-danger py-2" role="alert">
+                                {error}
+                            </div>
+                        )}
+
+                        <button type="submit" className="btn btn-success w-100" disabled={cargando}>
+                            {cargando ? (
+                                <>
+                                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Creando cuenta...
+                                </>
+                            ) : (
+                                "Registrarme"
+                            )}
+                        </button>
+                    </form>
+
+                    <p className="text-center mt-3 mb-0">
+                        ¿Ya tenés cuenta? <Link to="/login" className="text-decoration-none">Iniciá sesión</Link>
+                    </p>
                 </div>
-
-                <div>
-                    <label htmlFor="password">Contraseña:</label>
-                    <input
-                        id="password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        autoComplete="new-password"
-                        minLength={6}
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="confirmar">Confirmar contraseña:</label>
-                    <input
-                        id="confirmar"
-                        type="password"
-                        value={confirmarPassword}
-                        onChange={(e) => setConfirmarPassword(e.target.value)}
-                        required
-                        autoComplete="new-password"
-                        minLength={6}
-                    />
-                </div>
-
-                {error && <p className={styles.error}>{error}</p>}
-
-                <button type="submit" disabled={cargando}>
-                    {cargando ? "Creando cuenta..." : "Registrarme"}
-                </button>
-            </form>
-
-            <p className={styles.pie}>
-                ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
-            </p>
+            </div>
         </div>
     );
 }

@@ -6,6 +6,12 @@ function ListadoProductos({ productos, onEditar, onEliminar }) {
     }
 
     return (
+        // 👇 Envolver en un contenedor con ancho máximo
+        <div className="mx-auto" style={{ maxWidth: "900px" }}>
+            <div className="table-responsive">
+                <table className="table table-hover align-middle">
+                   
+        
         <ul className={styles.lista}>
             {productos.map((producto) => (
                 <li key={producto.id} className={styles.item}>
@@ -34,6 +40,10 @@ function ListadoProductos({ productos, onEditar, onEliminar }) {
                 </li>
             ))}
         </ul>
+   
+                </table>
+            </div>
+        </div>
     );
 }
 
