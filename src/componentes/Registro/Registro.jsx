@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
+import { doc, setDoc } from "firebase/firestore";
+import { db } from "../../firestore/config";
 import styles from "./Registro.module.css";
 
 function Registro() {
@@ -30,9 +32,20 @@ function Registro() {
         setCargando(true);
 
         try {
-            await registro(email, password);
+            // 1. Creamos el usuario en Firebase Auth
+            const credencial = await registro(email, password);
+            const user = credencial.user;
+
+            // 2. Creamos su documento en la colección "usuarios" con rol "cliente"
+            await setDoc(doc(db, "usuarios", user.uid), {
+                email: user.email,
+                rol: "cliente",
+                creadoEn: new Date().toISOString(),
+            });
+
             navigate("/inicio");
         } catch (err) {
+            console.error("Error completo de Firebase:", err);
             if (err.code === "auth/email-already-in-use") {
                 setError("Ya existe una cuenta con ese email.");
             } else if (err.code === "auth/invalid-email") {
@@ -40,7 +53,7 @@ function Registro() {
             } else if (err.code === "auth/weak-password") {
                 setError("La contraseña es muy débil (mínimo 6 caracteres).");
             } else {
-                setError("No se pudo crear la cuenta. Intentá de nuevo.");
+                setError(`Error inesperado: ${err.code || err.message}`);
             }
         } finally {
             setCargando(false);

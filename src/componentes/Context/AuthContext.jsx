@@ -5,46 +5,58 @@ import {
     signOut,
     onAuthStateChanged,
 } from "firebase/auth";
-import { auth } from "../../firestore/config";
+import { doc, getDoc } from "firebase/firestore";   // 👈 NUEVO
+import { auth, db } from "../../firestore/config"; // 👈 NUEVO
 
-// 1. Creamos el contexto
 const AuthContext = createContext();
 
-// 2. Provider: mantiene el usuario logueado y expone funciones
 export function AuthProvider({ children }) {
     const [usuario, setUsuario] = useState(null);
+    const [rol, setRol] = useState(null);           // 👈 NUEVO
     const [cargando, setCargando] = useState(true);
 
-    // Cuando la app arranca, Firebase avisa si hay sesión activa
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
             setUsuario(user);
+
+            if (user) {
+                // 👇 Buscamos el rol en Firestore
+                try {
+                    const docRef = doc(db, "usuarios", user.uid);
+                    const docSnap = await getDoc(docRef);
+
+                    if (docSnap.exists()) {
+                        setRol(docSnap.data().rol);
+                    } else {
+                        setRol("cliente"); // por si no se creó el documento
+                    }
+                } catch (err) {
+                    console.error("Error al obtener rol:", err);
+                    setRol("cliente");
+                }
+            } else {
+                setRol(null);
+            }
+
             setCargando(false);
         });
 
-        // Cleanup: cuando se desmonta el Provider
         return () => unsubscribe();
     }, []);
 
-    // Registro de un usuario nuevo
-    const registro = (email, password) => {
-        return createUserWithEmailAndPassword(auth, email, password);
-    };
+    const registro = (email, password) =>
+        createUserWithEmailAndPassword(auth, email, password);
 
-    // Login de un usuario existente
-    const login = (email, password) => {
-        return signInWithEmailAndPassword(auth, email, password);
-    };
+    const login = (email, password) =>
+        signInWithEmailAndPassword(auth, email, password);
 
-    // Logout
-    const logout = () => {
-        return signOut(auth);
-    };
+    const logout = () => signOut(auth);
 
     return (
         <AuthContext.Provider
             value={{
                 usuario,
+                rol,              // 👈 NUEVO
                 cargando,
                 registro,
                 login,
@@ -56,7 +68,6 @@ export function AuthProvider({ children }) {
     );
 }
 
-// 3. Hook personalizado
 export function useAuth() {
     const contexto = useContext(AuthContext);
     if (!contexto) {

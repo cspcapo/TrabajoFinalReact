@@ -1,0 +1,111 @@
+.vacio {
+    text-align: center;
+    color: #6b7d72;
+    padding: 2rem;
+}
+
+.lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #dfe8e2;
+    border-radius: 8px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+.item.inactivo {
+    opacity: 0.65;
+}
+
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.codigo {
+    font-size: 1.1rem;
+    color: #14251b;
+    letter-spacing: 0.5px;
+}
+
+.descuento {
+    background-color: #e8f5e9;
+    color: #1d6942;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.extra {
+    font-size: 0.85rem;
+    color: #6b7d72;
+}
+
+.estadoActivo {
+    font-size: 0.85rem;
+    color: #1d6942;
+    font-weight: 600;
+}
+
+.estadoInactivo {
+    font-size: 0.85rem;
+    color: #c62828;
+    font-weight: 600;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.botonEditar,
+.botonEliminar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.botonEditar {
+    background-color: #39805c;
+}
+
+.botonEditar:hover {
+    background-color: #2c6349;
+}
+
+.botonEliminar {
+    background-color: #c62828;
+}
+
+.botonEliminar:hover {
+    background-color: #9c1f1f;
+}
+
+@media (max-width: 600px) {
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acciones {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

@@ -1,11 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./Header.module.css";
 import { useCarrito } from "../Context/CarritoContext";
-import { useAuth } from "../Context/AuthContext";       // 👈 NUEVO
+import { useAuth } from "../Context/AuthContext";
 
 function Header() {
     const { totalUnidades } = useCarrito();
-    const { usuario, logout } = useAuth();               // 👈 NUEVO
+    const { usuario, rol, logout } = useAuth();   // 👈 rol
     const navigate = useNavigate();
 
     const manejarLogout = async () => {
@@ -20,16 +20,25 @@ function Header() {
                 <Link to="/inicio" className={styles.enlace}>Inicio</Link>
                 <Link to="/productos" className={styles.enlace}>Productos</Link>
                 <Link to="/nosotros" className={styles.enlace}>Nosotros</Link>
-                <Link to="/gestion" className={styles.enlace}>Gestión</Link>
+
+                {/* 👇 Solo admin */}
+                {rol === "admin" && (
+                    <>
+                        <Link to="/gestion" className={styles.enlace}>Gestión</Link>
+                        <Link to="/cupones" className={styles.enlace}>Cupones</Link>
+                    </>
+                )}
 
                 <Link to="/carrito" className={styles.carrito}>
                     🛒 Carrito {totalUnidades > 0 && <span className={styles.badge}>{totalUnidades}</span>}
                 </Link>
 
-                {/* 👇 NUEVO: login/logout */}
                 {usuario ? (
                     <div className={styles.usuario}>
-                        <span title={usuario.email}>👤 {usuario.email}</span>
+                        <span title={usuario.email}>
+                            👤 {usuario.email}
+                            {rol === "admin" && " (admin)"}
+                        </span>
                         <button onClick={manejarLogout}>Cerrar sesión</button>
                     </div>
                 ) : (

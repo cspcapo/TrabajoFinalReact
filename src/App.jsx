@@ -7,7 +7,9 @@ import ItemDetalle from "./componentes/Itemdetalle/Itemdetalle";
 import Carrito from "./componentes/Carrito/Carrito";
 import Login from "./componentes/Login/Login";
 import Registro from "./componentes/Registro/Registro";
-import RutaProtegida from "./componentes/RutaProtegida/RutaProtegida";  // 👈 NUEVO
+import RutaProtegida from "./componentes/RutaProtegida/RutaProtegida";
+import GestionCupones from "./componentes/GestionCupones/GestionCupones"; // NUEVO
+import RutaAdmin from "./componentes/RutaAdmin/RutaAdmin";
 
 function App() {
     return (
@@ -39,9 +41,17 @@ function App() {
                 <Route
                     path="/gestion"
                     element={
-                        <RutaProtegida>
+                        <RutaAdmin>
                             <Gestion />
-                        </RutaProtegida>
+                        </RutaAdmin>
+                    }
+                />
+                <Route
+                    path="/cupones"
+                    element={
+                        <RutaAdmin>
+                            <GestionCupones />
+                        </RutaAdmin>
                     }
                 />
 
