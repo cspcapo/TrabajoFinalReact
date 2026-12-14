@@ -4,7 +4,7 @@ import Item from "../Item/Item";
 function ItemList({ productos, mensaje }) {
     return (
         <>
-        <h1>{mensaje}</h1>
+        <h1 className="text-center mb-4">{mensaje}</h1>
         <div className={styles.container}>
             {
                 productos.map((producto) => (
