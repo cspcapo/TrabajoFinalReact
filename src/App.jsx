@@ -37,7 +37,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/registro" element={<Registro />} />
 
-                {/* ─── Rutas protegidas (solo logueado) ─── */}
+                {/* ─── Rutas protegidas (solo perfil admin) ─── */}
                 <Route
                     path="/gestion"
                     element={
